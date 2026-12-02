@@ -1,0 +1,6 @@
+[submodule "enclosure-100x70/lib/printable-cable-gland"]
+	path = enclosure-100x70/lib/printable-cable-gland
+	url = https://github.com/veitforabetterworld/printable-cable-gland.git
+[submodule "tools/kicad"]
+	path = tools/kicad
+	url = https://github.com/veitforabetterworld/pcb-fab-tools.git

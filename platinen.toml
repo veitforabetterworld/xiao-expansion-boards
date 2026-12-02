@@ -1,0 +1,667 @@
+# Platinen dieses Repos für pcb-fab-tools (python tools/kicad/pft.py …)
+ausgabe = "build"
+
+# Die alten Platinen haben kein Feld „LCSC“; die Nummern stehen je Platine unten in [platinen.<name>.lcsc]
+# (übernommen aus design.py, Part.lcsc). Wer eine Platine in KiCad überarbeitet, trägt das Feld besser im
+# Footprint ein und streicht die Tabelle.
+[lcsc]
+
+[drehung]
+[drehung_lcsc]
+
+
+# RS485 und geschaltete 12 V, Stapel Mitte
+[platinen.xiao-rs485]
+pcb = "xiao-rs485/xiao-rs485.kicad_pcb"
+readme_bild = "bilder/xiao-rs485.png"
+abhaengig = ["xiao-rs485/design.py", "common/*.py", "common/pegel.pretty/*"]
+pruefung = ["common/check_design.py"]
+[platinen.xiao-rs485.lcsc]
+C3 = "C1555"
+C4 = "C96446"
+C5 = "C19702"
+C6 = "C1525"
+C9 = "C16772"
+C10 = "C52923"
+C11 = "C52923"
+D4 = "C191023"
+D5 = "C19077509"
+D6 = "C32677"
+D7 = "C7420320"
+L1 = "C45403"
+Q6 = "C28646265"
+Q7 = "C15127"
+Q8 = "C28646265"
+R9 = "C11616"
+R10 = "C25796"
+R11 = "C25744"
+R13 = "C25744"
+R14 = "C25741"
+R15 = "C25744"
+R16 = "C25744"
+R17 = "C21190"
+R18 = "C21190"
+R19 = "C25741"
+U2 = "C7722"
+U3 = "C8963"
+
+# RS485 mit 5 V statt 12 V (Bestückungsvariante von xiao-rs485)
+[platinen.xiao-rs485-5v]
+pcb = "xiao-rs485-5v/xiao-rs485-5v.kicad_pcb"
+erzeugen = ["common/bestueckung.py", "xiao-rs485", "xiao-rs485-5v"]
+readme_bild = "bilder/xiao-rs485-5v.png"
+abhaengig = ["xiao-rs485-5v/design.py", "xiao-rs485/design.py", "xiao-rs485/xiao-rs485.kicad_pcb", "common/*.py", "common/pegel.pretty/*"]
+pruefung = ["common/check_design.py"]
+[platinen.xiao-rs485-5v.lcsc]
+C3 = "C1555"
+C4 = "C96446"
+C5 = "C19702"
+C6 = "C1525"
+C9 = "C16772"
+C10 = "C16772"
+C11 = "C52923"
+D4 = "C191023"
+D5 = "C193402"
+D6 = "C32677"
+D7 = "C7420320"
+L1 = "C45403"
+Q6 = "C28646265"
+Q7 = "C15127"
+Q8 = "C28646265"
+R9 = "C25774"
+R10 = "C25741"
+R11 = "C25744"
+R13 = "C25744"
+R14 = "C25741"
+R15 = "C25744"
+R16 = "C25744"
+R17 = "C21190"
+R18 = "C21190"
+R19 = "C25741"
+U2 = "C7722"
+U3 = "C8963"
+
+# RS485 mit ~26 V statt 12 V (Bestückungsvariante von xiao-rs485)
+[platinen.xiao-rs485-24v]
+pcb = "xiao-rs485-24v/xiao-rs485-24v.kicad_pcb"
+erzeugen = ["common/bestueckung.py", "xiao-rs485", "xiao-rs485-24v"]
+readme_bild = "bilder/xiao-rs485-24v.png"
+abhaengig = ["xiao-rs485-24v/design.py", "xiao-rs485/design.py", "xiao-rs485/xiao-rs485.kicad_pcb", "common/*.py", "common/pegel.pretty/*"]
+pruefung = ["common/check_design.py"]
+[platinen.xiao-rs485-24v.lcsc]
+C3 = "C1555"
+C4 = "C15849"
+C5 = "C19702"
+C6 = "C1525"
+C9 = "C16772"
+C10 = "C307331"
+C11 = "C52923"
+D4 = "C191023"
+D5 = "C41376091"
+D6 = "C32677"
+D7 = "C7420320"
+L1 = "C45403"
+Q6 = "C28646265"
+Q7 = "C15127"
+Q8 = "C28646265"
+R9 = "C25774"
+R10 = "C25756"
+R11 = "C25744"
+R13 = "C25744"
+R14 = "C25741"
+R15 = "C25744"
+R16 = "C25744"
+R17 = "C21190"
+R18 = "C21190"
+R19 = "C25741"
+U2 = "C7722"
+U3 = "C8963"
+
+# Thermolader 5 V mit eigenem Ladeweg (TP4054), Stapel unten
+[platinen.xiao-charger-5v-battery]
+pcb = "xiao-charger-5v-battery/xiao-charger-5v-battery.kicad_pcb"
+readme_bild = "bilder/xiao-charger-5v-battery.png"
+abhaengig = ["xiao-charger-5v-battery/design.py", "common/*.py", "common/pegel.pretty/*"]
+pruefung = ["common/check_design.py"]
+[platinen.xiao-charger-5v-battery.lcsc]
+C1 = "C19702"
+C2 = "C307331"
+D1 = "C193402"
+Q1 = "C15127"
+Q4 = "C20917"
+R1 = "C25900"
+R2 = "C22984"
+R3 = "C25900"
+R4 = "C25741"
+R5 = "C25783"
+R6 = "C25774"
+R7 = "C22976"
+R8 = "C25900"
+R9 = "C25900"
+R16 = "C25762"
+R17 = "C25762"
+R19 = "C17617"
+R20 = "C17617"
+R21 = "C17617"
+R22 = "C17617"
+R23 = "C17617"
+U1 = "C7955"
+U3 = "C32574"
+
+# Thermolader 5 V für LiFePO4 (MCP73123), XIAO über 3V3, Stapel unten
+[platinen.xiao-charger-5v-lifepo4]
+pcb = "xiao-charger-5v-lifepo4/xiao-charger-5v-lifepo4.kicad_pcb"
+readme_bild = "bilder/xiao-charger-5v-lifepo4.png"
+abhaengig = ["xiao-charger-5v-lifepo4/design.py", "common/*.py", "common/pegel.pretty/*"]
+pruefung = ["common/check_design.py"]
+[platinen.xiao-charger-5v-lifepo4.lcsc]
+C1 = "C19702"
+C2 = "C307331"
+C12 = "C15525"
+D1 = "C193402"
+Q1 = "C15127"
+Q2 = "C15127"
+Q3 = "C15127"
+Q4 = "C20917"
+R1 = "C25900"
+R2 = "C22984"
+R3 = "C25900"
+R4 = "C25741"
+R5 = "C25783"
+R6 = "C25774"
+R7 = "C22976"
+R8 = "C25744"
+R9 = "C25744"
+R16 = "C25744"
+R19 = "C17617"
+R20 = "C17617"
+R21 = "C17617"
+R22 = "C17617"
+R23 = "C17617"
+U1 = "C7955"
+U3 = "C88544"
+
+# Thermolader 12 V Netzteil mit eigenem Ladeweg (TP4054), Stapel unten
+[platinen.xiao-charger-12v-mains-battery]
+pcb = "xiao-charger-12v-mains-battery/xiao-charger-12v-mains-battery.kicad_pcb"
+readme_bild = "bilder/xiao-charger-12v-mains-battery.png"
+abhaengig = ["xiao-charger-12v-mains-battery/design.py", "common/*.py", "common/pegel.pretty/*"]
+pruefung = ["common/check_design.py"]
+[platinen.xiao-charger-12v-mains-battery.lcsc]
+C1 = "C15525"
+C2 = "C307331"
+C3 = "C440198"
+C5 = "C307331"
+C6 = "C307331"
+C7 = "C16780"
+C9 = "C15195"
+C10 = "C15195"
+C11 = "C1567"
+D1 = "C19077509"
+D2 = "C64886"
+D3 = "C64886"
+L1 = "C83472"
+Q4 = "C20917"
+R1 = "C25900"
+R2 = "C22984"
+R3 = "C25900"
+R4 = "C25741"
+R5 = "C25783"
+R6 = "C25774"
+R7 = "C22976"
+R8 = "C25900"
+R9 = "C25900"
+R10 = "C25794"
+R11 = "C25744"
+R12 = "C25924"
+R16 = "C25762"
+R17 = "C25762"
+R19 = "C17617"
+R20 = "C17617"
+R21 = "C17617"
+R22 = "C17617"
+R23 = "C17617"
+U1 = "C7955"
+U2 = "C9865"
+U3 = "C32574"
+
+# Thermolader 12 V Netzteil für LiFePO4 (MCP73123), XIAO über 3V3, Stapel unten
+[platinen.xiao-charger-12v-mains-lifepo4]
+pcb = "xiao-charger-12v-mains-lifepo4/xiao-charger-12v-mains-lifepo4.kicad_pcb"
+readme_bild = "bilder/xiao-charger-12v-mains-lifepo4.png"
+abhaengig = ["xiao-charger-12v-mains-lifepo4/design.py", "common/*.py", "common/pegel.pretty/*"]
+pruefung = ["common/check_design.py"]
+[platinen.xiao-charger-12v-mains-lifepo4.lcsc]
+C1 = "C15525"
+C2 = "C307331"
+C3 = "C440198"
+C5 = "C307331"
+C6 = "C307331"
+C7 = "C16780"
+C9 = "C15195"
+C10 = "C15195"
+C11 = "C1567"
+C12 = "C15525"
+D1 = "C19077509"
+D2 = "C64886"
+D3 = "C64886"
+L1 = "C83472"
+Q2 = "C15127"
+Q3 = "C15127"
+Q4 = "C20917"
+R1 = "C25900"
+R2 = "C22984"
+R3 = "C25900"
+R4 = "C25741"
+R5 = "C25783"
+R6 = "C25774"
+R7 = "C22976"
+R8 = "C25744"
+R9 = "C25744"
+R10 = "C25794"
+R11 = "C25744"
+R12 = "C25924"
+R16 = "C25744"
+R19 = "C17617"
+R20 = "C17617"
+R21 = "C17617"
+R22 = "C17617"
+R23 = "C17617"
+U1 = "C7955"
+U2 = "C9865"
+U3 = "C88544"
+
+# Thermolader 12 V Solar mit eigenem Ladeweg (TP4054), Stapel unten
+[platinen.xiao-charger-12v-solar-battery]
+pcb = "xiao-charger-12v-solar-battery/xiao-charger-12v-solar-battery.kicad_pcb"
+readme_bild = "bilder/xiao-charger-12v-solar-battery.png"
+abhaengig = ["xiao-charger-12v-solar-battery/design.py", "common/*.py", "common/pegel.pretty/*"]
+pruefung = ["common/check_design.py"]
+[platinen.xiao-charger-12v-solar-battery.lcsc]
+C1 = "C15525"
+C2 = "C307331"
+C3 = "C440198"
+C5 = "C307331"
+C6 = "C15195"
+C7 = "C15008"
+C8 = "C15008"
+C9 = "C1531"
+C10 = "C1525"
+C11 = "C1527"
+D1 = "C41376091"
+D2 = "C64886"
+D3 = "C64886"
+D5 = "C7420320"
+L1 = "C83472"
+Q4 = "C20917"
+Q5 = "C8326"
+R1 = "C25900"
+R2 = "C22984"
+R3 = "C25900"
+R4 = "C25741"
+R5 = "C25783"
+R6 = "C25774"
+R7 = "C22976"
+R8 = "C25900"
+R9 = "C25900"
+R10 = "C25744"
+R11 = "C25890"
+R12 = "C25123"
+R13 = "C25796"
+R14 = "C25762"
+R15 = "C25879"
+R16 = "C25762"
+R17 = "C25762"
+R18 = "C25905"
+R19 = "C17617"
+R20 = "C17617"
+R21 = "C17617"
+R22 = "C17617"
+R23 = "C17617"
+U1 = "C7955"
+U2 = "C9864"
+U3 = "C32574"
+
+# Thermolader 12 V Solar für LiFePO4 (MCP73123), XIAO über 3V3, Stapel unten
+[platinen.xiao-charger-12v-solar-lifepo4]
+pcb = "xiao-charger-12v-solar-lifepo4/xiao-charger-12v-solar-lifepo4.kicad_pcb"
+readme_bild = "bilder/xiao-charger-12v-solar-lifepo4.png"
+abhaengig = ["xiao-charger-12v-solar-lifepo4/design.py", "common/*.py", "common/pegel.pretty/*"]
+pruefung = ["common/check_design.py"]
+[platinen.xiao-charger-12v-solar-lifepo4.lcsc]
+C1 = "C15525"
+C2 = "C307331"
+C3 = "C440198"
+C5 = "C307331"
+C6 = "C15195"
+C7 = "C15008"
+C8 = "C15008"
+C9 = "C1531"
+C10 = "C1525"
+C11 = "C1527"
+C12 = "C15525"
+D1 = "C41376091"
+D2 = "C64886"
+D3 = "C64886"
+D5 = "C7420320"
+L1 = "C83472"
+Q2 = "C15127"
+Q3 = "C15127"
+Q4 = "C20917"
+Q5 = "C8326"
+R1 = "C25900"
+R2 = "C22984"
+R3 = "C25900"
+R4 = "C25741"
+R5 = "C25783"
+R6 = "C25774"
+R7 = "C22976"
+R8 = "C25744"
+R9 = "C25744"
+R10 = "C25744"
+R11 = "C25890"
+R12 = "C25123"
+R13 = "C25796"
+R14 = "C25762"
+R15 = "C25879"
+R16 = "C25744"
+R18 = "C25905"
+R19 = "C17617"
+R20 = "C17617"
+R21 = "C17617"
+R22 = "C17617"
+R23 = "C17617"
+U1 = "C7955"
+U2 = "C9864"
+U3 = "C88544"
+
+# Solarlader LiFePO4 für kleine Solarzellen (NEH2000BY), Stapel unten
+[platinen.xiao-charger-solar-lifepo4]
+pcb = "xiao-charger-solar-lifepo4/xiao-charger-solar-lifepo4.kicad_pcb"
+readme_bild = "bilder/xiao-charger-solar-lifepo4.png"
+abhaengig = ["xiao-charger-solar-lifepo4/design.py", "common/*.py", "common/pegel.pretty/*"]
+pruefung = ["common/check_design.py"]
+[platinen.xiao-charger-solar-lifepo4.lcsc]
+C1 = "C23630"
+C2 = "C23630"
+C3 = "C1628"
+Q1 = "C20917"
+Q2 = "C15127"
+Q3 = "C15127"
+Q4 = "C15127"
+R1 = "C52269"
+R2 = "C25872"
+R3 = "C22976"
+R4 = "C22976"
+U1 = "C20512965"
+U2 = "C2068394"
+U3 = "C2069656"
+U4 = "C5219772"
+
+# 12-V-Ladeplatine 100 x 70 mm unter dem Stapel
+[platinen.xiao-charger-12v-carrier]
+pcb = "xiao-charger-12v-carrier/xiao-charger-12v-carrier.kicad_pcb"
+readme_bild = "bilder/xiao-charger-12v-carrier.png"
+abhaengig = ["xiao-charger-12v-carrier/design.py", "common/*.py", "common/pegel.pretty/*"]
+pruefung = ["common/check_design.py"]
+[platinen.xiao-charger-12v-carrier.lcsc]
+C1 = "C13585"
+C2 = "C13585"
+C3 = "C13585"
+C4 = "C14663"
+C5 = "C57112"
+C6 = "C45783"
+C7 = "C45783"
+C8 = "C15008"
+C9 = "C15849"
+C10 = "C15849"
+C11 = "C14663"
+C12 = "C14663"
+C13 = "C14858"
+C14 = "C14663"
+C19 = "C19702"
+D1 = "C19077582"
+D2 = "C8678"
+D3 = "C8678"
+D4 = "C68978"
+D5 = "C2128"
+D6 = "C19077408"
+D10 = "C8598"
+Q1 = "C15127"
+Q2 = "C8545"
+Q3 = "C8545"
+Q4 = "C7420347"
+R1 = "C23206"
+R2 = "C22984"
+R3 = "C25804"
+R4 = "C25803"
+R5 = "C25803"
+R6 = "C25819"
+R7 = "C21190"
+R8 = "C23184"
+R9 = "C21190"
+R10 = "C25804"
+R11 = "C21190"
+R12 = "C23024"
+R13 = "C23196"
+R14 = "C23024"
+R15 = "C25334"
+R17 = "C22967"
+R18 = "C25819"
+R19 = "C23186"
+R20 = "C23184"
+R21 = "C22935"
+R22 = "C22976"
+R23 = "C25803"
+R35 = "C22935"
+U1 = "C9864"
+U2 = "C71035"
+U3 = "C16106"
+U4 = "C3113"
+
+# eingefroren: Trägerplatine 12 V, 100 x 70 mm
+[platinen.xiao-sender-12v]
+pcb = "xiao-sender-12v/xiao-sender-12v.kicad_pcb"
+readme_bild = "bilder/xiao-sender-12v.png"
+abhaengig = ["xiao-sender-12v/design.py", "common/check_design.py"]
+pruefung = ["common/check_design.py"]
+[platinen.xiao-sender-12v.lcsc]
+C1 = "C13585"
+C2 = "C13585"
+C3 = "C13585"
+C4 = "C14663"
+C5 = "C57112"
+C6 = "C45783"
+C7 = "C45783"
+C8 = "C15008"
+C9 = "C15849"
+C10 = "C15849"
+C11 = "C14663"
+C12 = "C14663"
+C13 = "C14858"
+C14 = "C14663"
+C15 = "C1653"
+C16 = "C15850"
+C17 = "C19702"
+C18 = "C14663"
+C19 = "C19702"
+D1 = "C19077582"
+D2 = "C8678"
+D3 = "C8678"
+D4 = "C68978"
+D5 = "C2128"
+D6 = "C19077408"
+D7 = "C7420325"
+D8 = "C19077538"
+D9 = "C32677"
+D10 = "C64885"
+Q1 = "C15127"
+Q2 = "C8545"
+Q3 = "C8545"
+Q4 = "C7420347"
+Q5 = "C15127"
+Q6 = "C8545"
+Q7 = "C15127"
+Q8 = "C8545"
+R1 = "C23206"
+R2 = "C22984"
+R3 = "C25804"
+R4 = "C25803"
+R5 = "C25803"
+R6 = "C25819"
+R7 = "C21190"
+R8 = "C23184"
+R9 = "C21190"
+R10 = "C25804"
+R11 = "C21190"
+R12 = "C23024"
+R13 = "C23196"
+R14 = "C23024"
+R15 = "C25334"
+R17 = "C22967"
+R18 = "C25819"
+R19 = "C23186"
+R20 = "C23184"
+R21 = "C22935"
+R22 = "C22976"
+R23 = "C25803"
+R24 = "C23192"
+R25 = "C23206"
+R26 = "C25803"
+R27 = "C25803"
+R28 = "C25803"
+R29 = "C25803"
+R30 = "C25804"
+R31 = "C25803"
+R32 = "C25804"
+R33 = "C25804"
+R35 = "C22935"
+U1 = "C9864"
+U2 = "C71035"
+U3 = "C16106"
+U4 = "C3113"
+U5 = "C7722"
+U6 = "C8963"
+
+# eingefroren: Trägerplatine 5 V, 58 x 46 mm
+[platinen.xiao-sender-5v]
+pcb = "xiao-sender-5v/xiao-sender-5v.kicad_pcb"
+readme_bild = "bilder/xiao-sender-5v.png"
+abhaengig = ["xiao-sender-5v/design.py", "common/check_design.py"]
+pruefung = ["common/check_design.py"]
+[platinen.xiao-sender-5v.lcsc]
+C1 = "C19702"
+C2 = "C19702"
+C3 = "C1653"
+C4 = "C15850"
+C5 = "C19702"
+C6 = "C14663"
+C7 = "C19702"
+D1 = "C19077523"
+D4 = "C7420325"
+D5 = "C19077538"
+D6 = "C32677"
+Q1 = "C15127"
+Q5 = "C15127"
+Q6 = "C8545"
+Q7 = "C15127"
+Q8 = "C8545"
+Q9 = "C15127"
+Q10 = "C15127"
+Q11 = "C8545"
+Q12 = "C8545"
+R9 = "C23192"
+R10 = "C23206"
+R11 = "C25803"
+R12 = "C25803"
+R13 = "C25803"
+R14 = "C25803"
+R15 = "C25804"
+R16 = "C25803"
+R17 = "C25804"
+R18 = "C25804"
+R19 = "C17909"
+R20 = "C17909"
+R21 = "C17909"
+R22 = "C17909"
+R23 = "C17909"
+R24 = "C17909"
+R25 = "C17909"
+R26 = "C17909"
+R27 = "C25803"
+R28 = "C25803"
+R29 = "C25803"
+R30 = "C25804"
+U2 = "C7722"
+U3 = "C8963"
+
+# Gehäuse 100 x 70 (Ablauf im README): Boden, Wand, Deckel, 2 x Dichtung. t = Wandstärke/Dämmung in mm (mind. 5),
+# in allen Einträgen gleich setzen. Nur die Wand hängt von der Höhe ab (sender: xiao-sender-12v, stapel: carrier + Stapel).
+# Gehäuse enclosure-100x70: STEP (Geometrie) und 3MF (Material je Teil, Arachne) nach build/step/ und build/3mf/.
+# Ohne Präfix: lose TPU-Dichtschnur und Flachdichtungen, je Datei ein Material (jeder Drucker).
+# tpu_*: TPU in Wandnut, um die Gewinde und in den Verschraubungskörpern mitgedruckt (Zweimaterialdruck, z. B. H2D).
+[[step]]
+skript = "enclosure-100x70/gehaeuse.py"
+name = "wand_sender-12v"
+formate = ["step", "3mf"]
+parameter = { teil = "wand", variante = "sender", t = 25 }
+[[step]]
+skript = "enclosure-100x70/gehaeuse.py"
+name = "wand_carrier-stapel"
+formate = ["step", "3mf"]
+parameter = { teil = "wand", variante = "stapel", t = 25 }
+[[step]]
+skript = "enclosure-100x70/gehaeuse.py"
+name = "boden"
+formate = ["step", "3mf"]
+parameter = { teil = "boden", t = 25 }
+[[step]]
+skript = "enclosure-100x70/gehaeuse.py"
+name = "deckel"
+formate = ["step", "3mf"]
+parameter = { teil = "deckel", t = 25 }
+[[step]]
+skript = "enclosure-100x70/gehaeuse.py"
+name = "dichtung"
+formate = ["step", "3mf"]
+parameter = { teil = "dichtung", t = 25, filament = 2 }
+[[step]]
+skript = "enclosure-100x70/gehaeuse.py"
+name = "verschraubungen_petg"
+formate = ["step", "3mf"]
+parameter = { teil = "verschraubungen", filament = 1 }
+[[step]]
+skript = "enclosure-100x70/gehaeuse.py"
+name = "verschraubungen_tpu"
+formate = ["step", "3mf"]
+parameter = { teil = "verschraubungen", filament = 2 }
+[[step]]
+skript = "enclosure-100x70/gehaeuse.py"
+name = "gewindetest_wand"
+formate = ["step", "3mf"]
+parameter = { teil = "gewindetest" }
+[[step]]
+skript = "enclosure-100x70/gehaeuse.py"
+name = "tpu_wand_sender-12v"
+formate = ["step", "3mf"]
+parameter = { teil = "wand", variante = "sender", t = 25, dichtung = "integriert" }
+[[step]]
+skript = "enclosure-100x70/gehaeuse.py"
+name = "tpu_wand_carrier-stapel"
+formate = ["step", "3mf"]
+parameter = { teil = "wand", variante = "stapel", t = 25, dichtung = "integriert" }
+[[step]]
+skript = "enclosure-100x70/gehaeuse.py"
+name = "tpu_boden"
+formate = ["step", "3mf"]
+parameter = { teil = "boden", t = 25, dichtung = "integriert" }
+[[step]]
+skript = "enclosure-100x70/gehaeuse.py"
+name = "tpu_deckel"
+formate = ["step", "3mf"]
+parameter = { teil = "deckel", t = 25, dichtung = "integriert" }
+[[step]]
+skript = "enclosure-100x70/gehaeuse.py"
+name = "tpu_verschraubungen"
+formate = ["step", "3mf"]
+parameter = { teil = "verschraubungen", dichtung = "integriert" }

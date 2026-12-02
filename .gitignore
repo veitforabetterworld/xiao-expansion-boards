@@ -1,0 +1,26 @@
+# pcb-fab-tools: erzeugte Dateien (python tools/kicad/pft.py export|panel|render|step)
+build/
+.pft-*
+# KiCad: lokale Dateien
+*.kicad_prl
+*.lck
+*.rpt
+fp-info-cache
+*-backups/
+*.kicad_pcb-bak
+_autosave-*
+.history/
+__pycache__/
+
+# Gehäuse: aus dem STEP erzeugt (enclosure-100x70/gen_platine.py)
+enclosure-100x70/platine_bauteile.json
+
+# Simulationen: Bilder und Zwischenstände erzeugen die Skripte
+verify/*/report/*.png
+
+# Schaltplan-Zwischenprodukte von xiao-sender-12v/schematic.py
+xiao-sender-12v/preview/schematic/
+
+# Bestückungsvarianten: erzeugt common/bestueckung.py (pft.py gen)
+xiao-rs485-5v/xiao-rs485-5v.kicad_pcb
+xiao-rs485-24v/xiao-rs485-24v.kicad_pcb
