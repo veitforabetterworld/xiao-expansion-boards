@@ -1,0 +1,5 @@
+(version 1)
+# Pads im QFN-28 (0,4 mm Raster) haben herstellerbedingt nur 0,15 mm Abstand.
+(rule "U1 QFN Padabstand"
+	(condition "A.Type == 'Pad' && B.Type == 'Pad' && A.memberOfFootprint('U1') && B.memberOfFootprint('U1')")
+	(constraint clearance (min 0.15mm)))

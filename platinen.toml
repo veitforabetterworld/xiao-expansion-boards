@@ -398,6 +398,29 @@ U2 = "C2068394"
 U3 = "C2069656"
 U4 = "C5219772"
 
+# Solarlader LiFePO4 mit NEH7100 (größerer Leistungsbereich), Stapel unten
+[platinen.xiao-charger-solar-neh7100]
+pcb = "xiao-charger-solar-neh7100/xiao-charger-solar-neh7100.kicad_pcb"
+readme_bild = "bilder/xiao-charger-solar-neh7100.png"
+abhaengig = ["xiao-charger-solar-neh7100/design.py", "common/*.py", "common/pegel.pretty/*"]
+pruefung = ["common/check_design.py"]
+[platinen.xiao-charger-solar-neh7100.lcsc]
+C1 = "C14663"
+C2 = "C140782"
+C3 = "C1623"
+C4 = "C14663"
+C5 = "C14663"
+C6 = "C14663"
+C7 = "C140782"
+Q4 = "C15127"
+R1 = "C52269"
+R2 = "C25872"
+R3 = "C22976"
+R4 = "C22935"
+U1 = "C43469582"
+U3 = "C2069656"
+U4 = "C5219772"
+
 # 12-V-Ladeplatine 100 x 70 mm unter dem Stapel
 [platinen.xiao-charger-12v-carrier]
 pcb = "xiao-charger-12v-carrier/xiao-charger-12v-carrier.kicad_pcb"

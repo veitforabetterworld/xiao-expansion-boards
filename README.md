@@ -22,12 +22,13 @@ Die Stapel-Platinen sitzen unter dem XIAO: unten ein Lader, darüber eine RS485-
 | **5 V** · 0,4 W<br>USB-C-Netzteil oder 5-V-Solarpanel | <img src="bilder/xiao-charger-5v-battery.png" width="100"><br>[`xiao-charger-5v-battery`](xiao-charger-5v-battery/)<br>21 × 17,8 mm | <img src="bilder/xiao-charger-5v-lifepo4.png" width="100"><br>[`xiao-charger-5v-lifepo4`](xiao-charger-5v-lifepo4/)<br>26 × 17,8 mm |
 | **12-V-Netzteil** · 0,4 W<br>9–15 V | <img src="bilder/xiao-charger-12v-mains-battery.png" width="100"><br>[`xiao-charger-12v-mains-battery`](xiao-charger-12v-mains-battery/)<br>22 × 17,8 mm | <img src="bilder/xiao-charger-12v-mains-lifepo4.png" width="100"><br>[`xiao-charger-12v-mains-lifepo4`](xiao-charger-12v-mains-lifepo4/)<br>27 × 17,8 mm |
 | **12-V-Solarpanel** · 0,4 W<br>36 Zellen, Leerlauf ≤ 25 V | <img src="bilder/xiao-charger-12v-solar-battery.png" width="100"><br>[`xiao-charger-12v-solar-battery`](xiao-charger-12v-solar-battery/)<br>23,8 × 17,8 mm | <img src="bilder/xiao-charger-12v-solar-lifepo4.png" width="100"><br>[`xiao-charger-12v-solar-lifepo4`](xiao-charger-12v-solar-lifepo4/)<br>28,9 × 17,8 mm |
-| **Kleine Solarzellen** · 0,04–2 mW<br>1–3 × SM141K04LV, Raumlicht | – | <img src="bilder/xiao-charger-solar-lifepo4.png" width="100"><br>[`xiao-charger-solar-lifepo4`](xiao-charger-solar-lifepo4/)<br>21 × 17,8 mm |
+| **Kleine Solarzellen** · NEH2000BY, 0,04–2 mW<br>1–3 × SM141K04LV, Raumlicht | – | <img src="bilder/xiao-charger-solar-lifepo4.png" width="100"><br>[`xiao-charger-solar-lifepo4`](xiao-charger-solar-lifepo4/)<br>21 × 17,8 mm |
+| **Solarzellen, mehr Leistung** · NEH7100, 0,015–50 mW<br>1–3 × SM141K04LV | – | <img src="bilder/xiao-charger-solar-neh7100.png" width="100"><br>[`xiao-charger-solar-neh7100`](xiao-charger-solar-neh7100/)<br>21 × 17,8 mm<br>⚠️ ungetestet |
 
 - **Li-Ion:** TP4054 mit 100 mA, der Akku hängt parallel an den BAT-Pads des XIAO.
-- **LiFePO4:** MCP73123 mit 130 mA bzw. NEH2000BY bei den kleinen Solarzellen. Der Akku speist den XIAO über den 3V3-Pin, deshalb nur mit dem XIAO nRF52840.
-- **Temperatur:** Die Lader mit 5 V und 12 V heizen den Akku bei Frost und sperren das Laden bei Frost und Hitze. Der Lader für kleine Solarzellen sperrt nur das Laden, er hat keine Heizung.
-- **Leistung:** ungefähre Ladeleistung bei 4,0 V (Li-Ion) bzw. 3,4 V (LiFePO4). Beim NEH2000BY die Leistung, die er aus den Solarzellen aufnimmt.
+- **LiFePO4:** MCP73123 mit 130 mA bzw. NEH2000BY bzw. NEH7100 bei den Solarzellen. Der Akku speist den XIAO über den 3V3-Pin, deshalb nur mit dem XIAO nRF52840.
+- **Temperatur:** Die Lader mit 5 V und 12 V heizen den Akku bei Frost und sperren das Laden bei Frost und Hitze. Die beiden Solarzellen-Lader sperren nur das Laden, sie haben keine Heizung.
+- **Leistung:** ungefähre Ladeleistung bei 4,0 V (Li-Ion) bzw. 3,4 V (LiFePO4). Beim NEH2000BY und NEH7100 der Eingangsbereich des Chips laut Datenblatt, nicht an der Platine gemessen.
 
 ### RS485 (Stapel Mitte)
 
@@ -127,6 +128,23 @@ BAT am XIAO bleibt frei, der XIAO läuft aus dem Akku über den 3V3-Pin (geschal
 - **USB:** Der XIAO nRF52840 erzeugt 3,3 V mit einem SGM2040; ältere Schaltpläne zeigen einen TLV733P. Der SGM2040 sperrt Rückstrom (0,4 µA, wenn VOUT > VIN), deshalb ist die Speisung über 3V3 ohne USB in Ordnung. Mit USB legt der Regler 3,3 V an den Akku. Liegt der Akku darunter, lädt ihn der Regler ungeregelt bis zu seiner Strombegrenzung und wird dabei heiß. Zum Flashen deshalb den Akku abklemmen oder USB nur kurz und mit vollem Akku anstecken. Den Akku nie an die BAT-Pads des XIAO löten: Dessen Lader lädt auf 4,2 V.
 - **Spannungsgrenzen:** Der Ladeschluss liegt bei höchstens 3,57 V, unter den 3,6 V, die der nRF52840 als VDD verträgt.
 - **Bestückung:** Basic bei JLCPCB sind C1/C2 (C23630), R3/R4 2M 0603 (C22976) und Q1–Q4; Extended sind auch C3 5,6 nF (C1628, Wert laut Datenblatt NEH2000BY), TMP390A2DRLR (C5219772, vorrätig), R1 4,42k (C52269) und R2 21,5k (C25872, beide E96 für die Temperaturschwellen, kein Basic-Ersatz); NEH2000BY, S-1000C33 (SNT-4A) und S-1000C28 (SOT-23-5, den SNT-4A führt JLCPCB nicht) sind Extended und waren am 30.11.2026 nicht vorrätig (Vorbestellung). Den NEH2000BYJ gibt es auch bei DigiKey. Das 3D-Modell des SNT-4A (U2) ist selbst erzeugt ([`common/pegel.3dshapes/snt4a.py`](common/pegel.3dshapes/snt4a.py)); die Drehung von U2 in der JLC-Vorschau prüfen.
+
+**`xiao-charger-solar-neh7100`** (Lötpads auf der Unterseite, **noch nicht gebaut und nicht getestet**)
+
+| Anschluss | Was dran kommt |
+|---|---|
+| J1 SOLAR + / − | 1–3 Solarzellen ANYSOLAR SM141K04LV parallel |
+| J2 AKKU + / − | LiFePO4-Zelle IFR14500 (3,2 V) |
+
+Wie `xiao-charger-solar-lifepo4`, aber mit dem Lader NEH7100 (wie bei sumpsense) für einen größeren Leistungsbereich. USB-Hinweise, Reihenfolge beim Anlöten und die Einschränkung auf den XIAO nRF52840 gelten wie dort.
+
+- **Lader:** NEH7100BUHP, Konfiguration fest verdrahtet wie bei sumpsense: Ladeschluss 3,5 V, LDO im Bypass.
+- **Tiefentladeschutz:** S-1000C28 schaltet LDOEN und soll den XIAO unter 2,77–2,83 V trennen (wieder an ab 2,86–3,03 V).
+- **Temperatursicherung (optional):** TMP390A2 sperrt das Laden unter 0 °C und über 50 °C über DISABLE; R4 (1 MΩ) zieht DISABLE sonst auf GND. Ohne Sicherung U4, R1, R2, R3 und Q4 als DNP markieren.
+- **Am Muster prüfen:** ob der XIAO bei DISABLE = high versorgt bleibt, ob LDOEN den Ausgang im Bypass trennt, und die Pin-Konfiguration HC4..HC0. Ruhestrom nicht gemessen.
+- **Layout:** automatisch mit eigenem Router erstellt; DRC in KiCad ohne Fehler und ohne offene Verbindungen, eine Warnung (U1-Footprint lokal angepasst).
+- **Bestellen:** Verfügbarkeit von NEH7100 und S-1000C28 vorher prüfen, in der JLC-Vorschau die Drehung der ICs und von Q4 kontrollieren.
+- **Bild:** vereinfachte Zeichnung aus der `.kicad_pcb`, kein KiCad-3D-Rendering.
 
 **`xiao-sender-5v`**
 
